@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: orders-config
+  namespace: microservices-demo
+data:
+  USERS_SERVICE_URL: http://users-service:5000

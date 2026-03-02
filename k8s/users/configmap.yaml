@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: users-config
+  namespace: microservices-demo
+data:
+  DB_HOST: postgres-service
+  POSTGRES_DB: usersdb
