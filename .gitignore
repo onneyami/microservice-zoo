@@ -7,10 +7,12 @@ env/
 venv/
 *.log
 *.pid
+
 .dockerignore
 .env
 !.env.example
 *.secret.yaml
+
 .vscode/
 .idea/
 *.swp

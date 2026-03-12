@@ -8,10 +8,8 @@ app = Flask(__name__)
 
 logging.basicConfig(stream=sys.stdout, level=logging.INFO)
 
-# Адрес сервиса users получаем из переменной окружения (устанавливается через ConfigMap)
 USERS_SERVICE_URL = os.getenv('USERS_SERVICE_URL', 'http://users-service:5000')
 
-# Для простоты храним заказы в памяти (можно заменить на БД, но для демонстрации достаточно)
 orders = []
 
 @app.route('/health', methods=['GET'])
@@ -26,7 +24,6 @@ def create_order():
     if not user_id or not item:
         return jsonify({"error": "user_id and item are required"}), 400
 
-    # Проверяем существование пользователя через users service
     try:
         resp = requests.get(f"{USERS_SERVICE_URL}/users/{user_id}")
         if resp.status_code != 200:
@@ -49,6 +46,7 @@ def create_order():
 @app.route('/orders', methods=['GET'])
 def list_orders():
     return jsonify(orders)
+
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=5001, debug=False)

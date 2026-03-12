@@ -7,7 +7,6 @@ import logging
 
 app = Flask(__name__)
 
-# Настройка логирования
 logging.basicConfig(stream=sys.stdout, level=logging.INFO)
 
 DB_HOST = os.getenv('DB_HOST', 'postgres')
